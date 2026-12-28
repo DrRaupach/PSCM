@@ -16,6 +16,17 @@
                </p>
       </description>
    </metadata>
+   <metadata id="20261228-PSCM-process" releaseDate="20261228">
+      <title>Planck Star Color Mapping (PSCM) - v1.3 (for Build 1727)</title>
+      <description>
+         <p>
+                  This process performs mapping of narrow-band stars to RGB stars according to Planck&apos;s law in PixInsight.
+               </p>
+         <p>			   
+                  It contains the smae algorithm as the script versions 1.2 and 1.3, but in form of a process. This version uses PCL 2.17.0 compatible with PI 1.9.6 Build 1727.
+               </p>
+      </description>
+   </metadata>
    <platform os="all" arch="noarch" version="1.9.3:1.9.3">
       <package fileName="PSCM_v120.zip" sha1="6cb2fd9d297e835d9b8ede1207dc56da13ec1fe9" type="script" releaseDate="202604191200000">
          <title>
@@ -53,10 +64,10 @@
       </package>
    </platform>
    <platform os="windows" arch="x64" version="1.9.6:1.9.9">
-      <package fileName="PSCM_process_v130_windows_Build1727" sha1="2ad7007ff7b3632add10e10ea168309e2e8583c6" type="module" metadata="20261122-PSCM-process"/>
+      <package fileName="PSCM_process_v130_windows_Build1727.zip" sha1="2ad7007ff7b3632add10e10ea168309e2e8583c6" type="module" metadata="20261228-PSCM-process"/>
    </platform>
    <platform os="macosx" arch="arm64" version="1.9.6:1.9.9">
       <package fileName="PSCM_process_v130_macos.tar.gz" sha1="da16859d20ea841f08e4d5b08555e4f545df460f" type="module" metadata="20261122-PSCM-process"/>
    </platform>
 </xri>
-<Signature developerId="DrRaupach" timestamp="2026-12-28T09:59:06.895Z" encoding="Base64">CPKvc1NbiESvj08mTZUamRN1j4tDR3U+BDtOctSkiiQhrjAPu4WyCnatxpyMJwwT3kx7zbqenFDttd2oDcnnAw==</Signature>
+<Signature developerId="DrRaupach" timestamp="2026-12-28T10:08:28.142Z" encoding="Base64">ufd104piN/jkZd5pi1mapz7WaMzqG7NdBbwn1yT6BY5PFidK8BP90Pg341QINSOZMCPUwcDK/yVL5P6WWmunDQ==</Signature>
