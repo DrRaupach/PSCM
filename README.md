@@ -19,7 +19,7 @@ Due to the mathematical properties of the Planck distribution, it is sufficient 
 <li>On PI version 1.9.4 and 1.9.5: PSCM v1.3.0 will be installed as a script with javascript v8 engine support.</li>
 <li>On PI version 1.9.6 and higher: PSCM comes as a process module (v1.3)! Linux is not supported yet.</li>
 </ul>
-After installing *PixInsight 1.9.6 Build 1725* or higher, some process modules, including PSCM, might disappear due to a PixInsight update issue. If this happens, run *"Check for Updates"* and install any available updates. Afterward, go to *PROCESS > Modules > Install Modules...* and click *Search* to re-register the missing modules.
+After installing <i>PixInsight 1.9.6 Build 1725</i> or higher, some process modules, including PSCM, might disappear due to a PixInsight update issue. If this happens, run <i>"Check for Updates"</i> and install any available updates. Afterward, go to <i>PROCESS > Modules > Install Modules...</i> and click <i>Search</i> to re-register the missing modules.
 </p><br>
 
 <p><b>Siril Integration:</b><br>
