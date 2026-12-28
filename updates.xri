@@ -53,10 +53,10 @@
       </package>
    </platform>
    <platform os="windows" arch="x64" version="1.9.6:1.9.9">
-      <package fileName="PSCM_process_v130_windows.zip" sha1="318ad677e69eeda59965258d38c1b7a2019f865b" type="module" metadata="20261122-PSCM-process"/>
+      <package fileName="PSCM_process_v130_windows_Build1727" sha1="2ad7007ff7b3632add10e10ea168309e2e8583c6" type="module" metadata="20261122-PSCM-process"/>
    </platform>
    <platform os="macosx" arch="arm64" version="1.9.6:1.9.9">
       <package fileName="PSCM_process_v130_macos.tar.gz" sha1="da16859d20ea841f08e4d5b08555e4f545df460f" type="module" metadata="20261122-PSCM-process"/>
    </platform>
 </xri>
-<Signature developerId="DrRaupach" timestamp="2026-12-21T16:41:37.239Z" encoding="Base64">Sj1Dr7XFzSY5OQSg69l9EH/l/o6wvf2vH2y/Rm2pTw7wi7SY5gy3LyGiNRLcOrLrdqhFVdj92gsxhK8r31MiAw==</Signature>
+<Signature developerId="DrRaupach" timestamp="2026-12-28T09:59:06.895Z" encoding="Base64">CPKvc1NbiESvj08mTZUamRN1j4tDR3U+BDtOctSkiiQhrjAPu4WyCnatxpyMJwwT3kx7zbqenFDttd2oDcnnAw==</Signature>

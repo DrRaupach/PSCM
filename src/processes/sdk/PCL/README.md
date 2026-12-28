@@ -16,17 +16,18 @@ Available local snapshots:
 | --- | --- | --- | --- |
 | 1.8.9-3 | 2.7.0 | [`1.8.9-3/PCL-2.7.0/`](1.8.9-3/PCL-2.7.0/) | [`1.8.9-3/README.md`](1.8.9-3/README.md) |
 | 1.9.3 | 2.9.3 | [`1.9.3/PCL-2.9.3/`](1.9.3/PCL-2.9.3/) | [`1.9.3/README.md`](1.9.3/README.md) |
-| 1.9.6 | 2.15.0 | [`1.9.6/PCL-2.15.0/`](1.9.6/PCL-2.15.0/) | [`1.9.6/README.md`](1.9.6/README.md) |
+| 1.9.6 build 1718 | 2.15.0 (API `0x0188`) | [`1.9.6/PCL-2.15.0/`](1.9.6/PCL-2.15.0/) | [`1.9.6/README.md`](1.9.6/README.md) |
+| 1.9.6 build 1727 | 2.17.0 (API `0x018A`) | [`1.9.6/PCL-2.17.0/`](1.9.6/PCL-2.17.0/) | [`1.9.6/README.md`](1.9.6/README.md) |
 
-PCL versions must match the PixInsight host version. Download future snapshots
+PCL versions must match the PixInsight host version. Obtain future snapshots
 from the official [PCL repository](https://gitlab.com/pixinsight/PCL) at a
-commit that identifies the corresponding PixInsight core version. Keep the
-complete source archive contents together; do not mix headers, libraries, or
-build resources from different snapshots.
+commit that identifies the corresponding PixInsight core version, or from the
+matching installation. Keep each snapshot together; do not mix headers,
+libraries, or build resources from different snapshots.
 
-Downloaded PCL source directories are ignored by this project's version
-control. Commit the version README and project-owned build configuration, not
-the SDK copy. A new workstation can reproduce a snapshot using the provenance
-and download URL documented beside it.
+PCL source directories are ignored by this project's version control. Commit
+the version README and project-owned build configuration, not the SDK copy.
+Use the provenance documented beside each snapshot to obtain it again; the
+build 1727 snapshot comes from an installation, not an upstream archive.
 
 See [the build guide](../../PlanckStarColorMapping/docs/BUILDING.md).

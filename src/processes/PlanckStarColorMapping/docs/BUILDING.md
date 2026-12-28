@@ -23,7 +23,14 @@ version control; keep their provenance in a README beside each snapshot.
 | --- | --- | --- |
 | 1.8.9-3 | 2.7.0 | [`sdk/PCL/1.8.9-3/README.md`](../../sdk/PCL/1.8.9-3/README.md) |
 | 1.9.3 | 2.9.3 | [`sdk/PCL/1.9.3/README.md`](../../sdk/PCL/1.9.3/README.md) |
-| 1.9.6 | 2.15.0 | [`sdk/PCL/1.9.6/README.md`](../../sdk/PCL/1.9.6/README.md) |
+| 1.9.6 build 1718 | 2.15.0 (API `0x0188`) | [`sdk/PCL/1.9.6/README.md`](../../sdk/PCL/1.9.6/README.md) |
+| 1.9.6 build 1727 | 2.17.0 (API `0x018A`) | [`sdk/PCL/1.9.6/README.md`](../../sdk/PCL/1.9.6/README.md) |
+
+Build 1725 uses API `0x018A` and Qt 6.8.10. The PCL 2.17.0 snapshot comes
+from a build 1727 installation and also reports API `0x018A`; it has not been
+independently tested with build 1725. Modules built with the build 1725 class
+library do not load in build 1723 or earlier. See the
+[1.9.6 SDK provenance](../../sdk/PCL/1.9.6/README.md).
 
 PCL 2.9.3 includes Windows projects for Visual C++ 2019 (`vc16`) and 2022
 (`vc17`) and requires C++17 support. PCL 2.15.0 includes Windows projects for
@@ -116,7 +123,7 @@ generate the PCL project; its external-module UI was not used for PSCM.
 
 ## Local build record: PixInsight 1.9.6 (Windows x64)
 
-- PCL: 2.15.0 from the pinned 1.9.6 snapshot above.
+- PCL: 2.15.0 (API `0x0188`) from the pinned build 1718 snapshot above.
 - Toolchain: Visual Studio 2022 Build Tools, MSBuild 17.14.60, MSVC 14.44.35207
   (v143), Windows x64, C++20.
 - The downloaded snapshot did not include a generated Windows PCL core project.
@@ -159,6 +166,45 @@ msbuild "D:\_User\Rainer\Documents\_Software\GitHub\PSCM\src\processes\PlanckSta
 msbuild "D:\_User\Rainer\Documents\_Software\GitHub\PSCM\src\processes\PlanckStarColorMapping\build\1.9.6\windows\vc17\PlanckStarColorMapping.vcxproj" /t:Build /p:Configuration=Release /p:Platform=x64 /m
 ```
 
+## Local build record: PixInsight 1.9.6 build 1727 (Windows x64)
+
+- PCL: 2.17.0, API `0x018A`, copied from the build 1727 installation described
+  in the [SDK provenance](../../sdk/PCL/1.9.6/README.md).
+- Toolchain: Visual Studio 2022 Build Tools, MSBuild 17.14.60.43110,
+  MSVC 14.44.35207 (v143), C++20.
+- The installation's generated vc17 projects built `lz4`, `zstd`, `zlib`,
+  `lcms`, and `PCL-pxi.lib`, followed by the project-owned PSCM module.
+  The module build uses separate object and import-library paths so it does
+  not overwrite build 1718's intermediate files or DLL.
+- Output: `../build/1.9.6/windows/build-1727/bin/PlanckStarColorMapping-pxm.dll`
+  (2,921,472 bytes; SHA-256
+  `80F6EBB5CC362BA6A6E9EC73D777FBE1A550F2177E1312E411E86FD914CB4B3B`).
+  `dumpbin` confirms x64 PE32+ and the `InstallPixInsightModule` export.
+- The new DLL is unsigned and has no `.xsgn` sidecar. Do not reuse the older
+  DLL's signature. It has not been installed or smoke-tested in build 1727
+  or 1725; sharing an API version does not establish runtime compatibility.
+
+To reproduce from the repository root in a Visual Studio 2022 PowerShell
+environment with `msbuild` on `PATH`:
+
+```powershell
+$env:PCLDIR = Join-Path (Get-Location) 'src\processes\sdk\PCL\1.9.6\PCL-2.17.0'
+$env:PCLSRCDIR = Join-Path $env:PCLDIR 'src'
+$env:PCLINCDIR = Join-Path $env:PCLDIR 'include'
+$env:PCLLIBDIR64 = Join-Path $env:PCLDIR 'lib\windows\x64'
+$bin = Join-Path (Get-Location) 'src\processes\PlanckStarColorMapping\build\1.9.6\windows\build-1727\bin'
+$obj = Join-Path $env:PCLDIR 'build-pscm\obj'
+New-Item -ItemType Directory -Force -Path $env:PCLLIBDIR64, $bin, $obj | Out-Null
+foreach ($lib in @('lz4', 'zstd', 'zlib', 'lcms')) {
+  msbuild "$env:PCLSRCDIR\3rdparty\$lib\windows\vc17\$lib.vcxproj" /t:Build /p:Configuration=Release /p:Platform=x64 /m
+  if ($LASTEXITCODE -ne 0) { throw "$lib build failed" }
+}
+msbuild "$env:PCLSRCDIR\pcl\windows\vc17\PCL.vcxproj" /t:Build /p:Configuration=Release /p:Platform=x64 /m
+if ($LASTEXITCODE -ne 0) { throw 'PCL build failed' }
+msbuild 'src\processes\PlanckStarColorMapping\build\1.9.6\windows\vc17\PlanckStarColorMapping.vcxproj' /t:Build /p:Configuration=Release /p:Platform=x64 "/p:PSCMBuildBinDir=$bin\" "/p:IntDir=$obj\" "/p:PSCMImportLibrary=$obj\PlanckStarColorMapping.lib" /m
+if ($LASTEXITCODE -ne 0) { throw 'PSCM build failed' }
+```
+
 ## macOS build preparation
 
 The 1.8.9-3 PCL 2.7.0 snapshot includes macOS `g++` makefiles for x86_64 and
@@ -170,13 +216,17 @@ claimed here.
 
 The repository workflow
 [`build-macos.yml`](../../../../.github/workflows/build-macos.yml) builds only the
-PixInsight 1.9.6 module against the pinned PCL 2.15.0 snapshot. It downloads
+PixInsight 1.9.6 module against the pinned build 1718 PCL 2.15.0 snapshot. It downloads
 and verifies that snapshot, then uses the matching x64 or arm64 PCL makefiles
 for the architecture reported by `macos-latest`. The resulting
 `PlanckStarColorMapping-pxm.dylib` is written to
 `build/1.9.6/macos/bin/` and uploaded as a workflow artifact. The module is not
 signed with PixInsight's distribution certificate; a successful CI build
 does not establish that it loads in PixInsight.
+
+The workflow has not been upgraded to PCL 2.17.0: the available 2.17.0 source
+is a local installation-derived snapshot, not an archive the GitHub-hosted
+runner can download. No build 1727 macOS module has been built or tested.
 
 Run it from the Actions tab with **Build PixInsight 1.9.6 macOS module** or let
 it run on pushes and pull requests that change the workflow or process project.
